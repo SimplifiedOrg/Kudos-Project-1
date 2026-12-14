@@ -18,20 +18,20 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
     feed.push({ ...post, comments });
   }
   const popular = await getPopular();
-  const counts = await getPostCounts();
+  const members = await getPostCounts();
 
   return (
     <Shell
       aside={
         <>
           <PostsBox title="Popular" posts={popular} empty="No popular posts yet" />
-          <MembersBox counts={counts} />
+          <MembersBox counts={members} />
         </>
       }
     >
       <PageHeader title="Home" />
       <ComposeBox />
-      <Chips counts={counts} from={from ?? []} />
+      <Chips counts={members} from={from ?? []} />
       {feed.length === 0 ? (
         <p className="px-5 py-5 text-stone-500">No posts yet</p>
       ) : (
