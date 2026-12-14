@@ -4,7 +4,7 @@ import DbBadge, { readBadge } from "@/components/DbBadge";
 import Nav from "@/components/Nav";
 import SwitchUser from "@/components/SwitchUser";
 import { getUsers } from "@/lib/data";
-import { pageLoad } from "@/lib/db";
+import { logQueries, pageLoad } from "@/lib/db";
 import { canSwitchUser, getMe } from "@/lib/session";
 
 // The frame around every page: the sidebar, the page itself, and the badge
@@ -45,6 +45,7 @@ export default async function Shell({ children, aside }: { children: React.React
             <DbBadge state={badge} />
             <p className="mt-4 inline-block rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-semibold text-white">
               Loaded in {Math.round(load.ms)} ms
+              {logQueries && ` · ${load.queries} ${load.queries === 1 ? "query" : "queries"}`}
             </p>
           </div>
         </main>

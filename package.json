@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "like-race": "tsx --env-file=.env.local --conditions=react-server scripts/like-race.ts"
+    "like-race": "tsx --env-file=.env.local --conditions=react-server scripts/like-race.ts",
+    "migrate": "node --env-file=.env.local scripts/migrate.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

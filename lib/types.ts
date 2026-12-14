@@ -17,7 +17,7 @@ export type PostCount = { handle: string; count: number; sample?: boolean };
 export type SampleNumber = { sample: true; value: number };
 
 // A member, for the top of their page.
-export type User = { id: number; handle: string; name: string | null; sample?: boolean };
+export type User = { id: number; handle: string; name: string | null; bio?: string | null; sample?: boolean };
 
 // A comment under a post.
 export type Comment = { id: number; handle: string; body: string; created_at: Date; sample?: boolean };

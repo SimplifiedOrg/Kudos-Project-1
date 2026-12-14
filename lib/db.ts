@@ -27,6 +27,9 @@ export type Sql = {
 // one per page load, so two people loading pages at once don't mix theirs up.
 export const pageLoad = cache(() => ({ ms: 0, queries: 0 }));
 
+// Switched on by LOG_QUERIES=true in .env.local. Restart npm run dev after changing it.
+export const logQueries = process.env.LOG_QUERIES === "true";
+
 function connect(): Sql {
   try {
     const url = process.env.DATABASE_URL;
@@ -34,6 +37,7 @@ function connect(): Sql {
       throw new Error("No DATABASE_URL. Add it to .env.local, then restart npm run dev.");
     }
     const db = postgres(url, {
+      // The Transaction pooler, which Vercel uses, can't keep prepared statements.
       prepare: false,
       max: 3,
       idle_timeout: 20,
@@ -49,6 +53,12 @@ function connect(): Sql {
           parse: (text: string) => new Date(text.replace(" ", "T") + "Z"),
         },
       },
+      // With LOG_QUERIES=true in .env.local, print each query as it's sent:
+      //   query: SELECT COUNT(*) FROM comments WHERE post_id = $1 [20]
+      debug: logQueries
+        ? (_connection: number, query: string, values: unknown[]) =>
+            console.log(`query: ${query.replace(/\s+/g, " ").trim()} ${JSON.stringify(values)}`)
+        : undefined,
     });
     return timed(db);
   } catch (error) {

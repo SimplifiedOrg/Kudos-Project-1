@@ -6,13 +6,14 @@ import SampleTag from "@/components/SampleTag";
 import Shell from "@/components/Shell";
 import { PostsBox } from "@/components/SideBox";
 import { isSample, plural, valueOf } from "@/components/Value";
+import type { User } from "@/lib/types";
 import { countPostsBy, getAverageLikes, getLikesTotal, getPostsBy, getTopPostsBy, getUser } from "@/lib/data";
 
 export default async function PersonPage({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params;
 
   // No such person: show User not found (app/[handle]/not-found.tsx).
-  const user = await getUser(handle);
+  const user: User | null = await getUser(handle);
   if (!user) notFound();
 
   const posts = await getPostsBy(handle);
@@ -40,6 +41,7 @@ export default async function PersonPage({ params }: { params: Promise<{ handle:
             {stats.join(" · ")}
             {[count, likes, average].some(isSample) && <SampleTag />}
           </p>
+          {user.bio && <p className="mt-2 break-words text-stone-800">{user.bio}</p>}
         </div>
       </div>
       {posts.length === 0 ? (

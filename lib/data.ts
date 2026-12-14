@@ -175,3 +175,13 @@ export async function likePost(postId: number, userId: number) {
 }
 
 // ── Kudos: ready for the meetup ends here ──
+
+// ── Kudos: ship it ──
+
+// The Save button under the Bio box in Settings calls this with what you typed.
+// TODO: save this bio in the signed-in member's row of users, and return {}.
+export async function updateBio(bio: string) {
+  return {};
+}
+
+// ── Kudos: ship it ends here ──

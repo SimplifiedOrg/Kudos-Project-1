@@ -39,3 +39,13 @@ npm install
 
 The pull adds new pages and new functions to the end of `lib/data.ts`. It never
 changes a function you've written.
+
+## Scripts
+
+- `npm run like-race`: fires 50 likes at one post at the same moment, through
+  your `likePost()`, and prints what changed.
+- `npm run migrate`: runs each `.sql` file in `migrations/` that this database
+  hasn't run yet, in the order of their names.
+
+With `LOG_QUERIES=true` in `.env.local`, your terminal prints every query Kudos
+sends, and each page's corner counts them.

@@ -2,7 +2,7 @@
 // What the buttons and forms on Kudos do. You don't need to change this file.
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { addComment, createPost, createUser, deleteAccount, deletePost, likePost } from "@/lib/data";
+import { addComment, createPost, createUser, deleteAccount, deletePost, likePost, updateBio } from "@/lib/data";
 import { getMe, signInAs, signOut } from "@/lib/session";
 
 export async function switchUser(id: number, handle: string) {
@@ -51,6 +51,13 @@ export async function like(postId: number): Promise<{ error?: string }> {
   // likePost gives back nothing, or { error } when the like is refused.
   const result = (await likePost(postId, me.id)) as unknown as { error?: string } | undefined;
   if (result?.error) return { error: result.error };
+  refresh();
+  return {};
+}
+
+export async function saveBio(bio: string): Promise<{ error?: string }> {
+  const result: { error?: string } = await updateBio(bio);
+  if (result.error) return { error: result.error };
   refresh();
   return {};
 }
