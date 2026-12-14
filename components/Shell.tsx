@@ -43,7 +43,7 @@ export default async function Shell({ children, aside }: { children: React.React
           {children}
           <div className="border-t border-stone-200 px-5 py-6">
             <DbBadge state={badge} />
-            <p className="mt-4 inline-block rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-semibold text-white">
+            <p className="mt-4 w-fit rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-semibold text-white">
               Loaded in {Math.round(load.ms)} ms
               {logQueries && ` · ${load.queries} ${load.queries === 1 ? "query" : "queries"}`}
             </p>
