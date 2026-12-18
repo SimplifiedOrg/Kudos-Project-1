@@ -32,11 +32,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
       <PageHeader title="Home" />
       <ComposeBox />
       <Chips counts={members} from={from ?? []} />
-      {feed.length === 0 ? (
-        <p className="px-5 py-5 text-stone-500">No posts yet</p>
-      ) : (
-        <PostList posts={feed} />
-      )}
+      {feed.length === 0 ? <p className="px-5 py-5 text-stone-500">No posts yet</p> : <PostList posts={feed} />}
     </Shell>
   );
 }

@@ -39,6 +39,8 @@ function connect(): Sql {
     const db = postgres(url, {
       // The Transaction pooler, which Vercel uses, can't keep prepared statements.
       prepare: false,
+      // Skip the helper's own query for array types, which Kudos doesn't use.
+      fetch_types: false,
       max: 3,
       idle_timeout: 20,
       types: {

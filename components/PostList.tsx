@@ -7,11 +7,12 @@ import { isSample, valueOf } from "@/components/Value";
 import { getMe } from "@/lib/session";
 import type { Post } from "@/lib/types";
 
-const formatDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+// Dates show in UTC, the way Postgres saves them, so everyone sees the same day.
+const formatDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
 // "today" for posts made today, otherwise a short date like "Nov 1".
 export function when(date: Date) {
-  return date.toDateString() === new Date().toDateString() ? "today" : formatDate.format(date);
+  return date.toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10) ? "today" : formatDate.format(date);
 }
 
 // Delete shows only on the signed-in member's own posts.

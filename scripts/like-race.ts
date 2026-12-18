@@ -30,7 +30,8 @@ async function main() {
   const errors = new Set<string>();
   for (const result of results) {
     if (result.status === "rejected") errors.add(String(result.reason?.message ?? result.reason));
-    const value = (result.status === "fulfilled" ? result.value : undefined) as unknown as { error?: string } | undefined;
+    const value = (result.status === "fulfilled" ? result.value : undefined) as unknown as
+      { error?: string } | undefined;
     if (value?.error) errors.add(value.error);
   }
   for (const message of errors) console.log(message);

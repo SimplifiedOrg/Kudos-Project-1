@@ -37,6 +37,10 @@ git pull --no-rebase --no-edit upstream checkpoint-2
 npm install
 ```
 
+Two habits keep the pulls clean. Leave the `ends here` line at the bottom of
+`lib/data.ts` last, with your code above it. And let Prettier use this
+repository's `.prettierrc` if your editor formats files when you save.
+
 The pull adds new pages and new functions to the end of `lib/data.ts`. It never
 changes a function you've written.
 

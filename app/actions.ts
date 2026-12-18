@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { addComment, createPost, createUser, deleteAccount, deletePost, likePost, updateBio } from "@/lib/data";
-import { getMe, signInAs, signOut } from "@/lib/session";
+import { canSwitchUser, getMe, signInAs, signOut } from "@/lib/session";
 
 export async function switchUser(id: number, handle: string) {
   await signInAs({ id, handle });
@@ -27,8 +27,13 @@ export async function comment(postId: number, body: string) {
   refresh();
 }
 
+// A member's page is at /<handle>, so nobody can take the name of one of Kudos's own pages.
+const PAGES = ["search", "settings", "signup"];
+
 // Signs the new member in, the way Switch user does, and opens the feed.
 export async function signUp(handle: string, name: string): Promise<{ error?: string }> {
+  if (!canSwitchUser) return { error: "Sign-ups are closed" };
+  if (PAGES.includes(handle)) return { error: "Kudos has a page with that name" };
   const result: { id?: number; error?: string } = await createUser(handle, name);
   if (result.id === undefined) return { error: result.error ?? "Something went wrong" };
   await signInAs({ id: result.id, handle });
@@ -38,6 +43,7 @@ export async function signUp(handle: string, name: string): Promise<{ error?: st
 // Signs you back in as you, but only once the account is gone: if
 // deleteAccount throws, you stay signed in as who you were.
 export async function deleteMyAccount() {
+  if (!canSwitchUser) return;
   const me = await getMe();
   await deleteAccount(me.id);
   await signOut();
