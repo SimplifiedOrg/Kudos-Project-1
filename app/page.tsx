@@ -25,11 +25,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
     >
       <PageHeader title="Home" />
       <Chips counts={counts} from={from ?? []} />
-      {posts.length === 0 ? (
-        <p className="px-5 py-5 text-stone-500">No posts yet</p>
-      ) : (
-        <PostList posts={posts} />
-      )}
+      {posts.length === 0 ? <p className="px-5 py-5 text-stone-500">No posts yet</p> : <PostList posts={posts} />}
     </Shell>
   );
 }

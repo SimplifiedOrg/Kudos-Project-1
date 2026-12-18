@@ -3,8 +3,22 @@
 import type { Post, PostCount, SampleNumber } from "./types";
 
 export const posts: Post[] = [
-  { id: 1, handle: "you", body: "This post is not real. It lives in lib/sample.ts.", likes: 0, created_at: new Date(), sample: true },
-  { id: 2, handle: "you", body: "Your database will replace these three posts.", likes: 0, created_at: new Date(), sample: true },
+  {
+    id: 1,
+    handle: "you",
+    body: "This post is not real. It lives in lib/sample.ts.",
+    likes: 0,
+    created_at: new Date(),
+    sample: true,
+  },
+  {
+    id: 2,
+    handle: "you",
+    body: "Your database will replace these three posts.",
+    likes: 0,
+    created_at: new Date(),
+    sample: true,
+  },
   { id: 3, handle: "you", body: "Hello from the sample data.", likes: 0, created_at: new Date(), sample: true },
 ];
 
